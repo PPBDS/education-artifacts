@@ -1,3 +1,6 @@
-# Personal / machine-specific Claude Code config — never commit to this public repo.
+# Personal / machine-specific AI-agent config — never commit to this public repo.
 .claude/settings.local.json
 .claude/settings.json
+
+# macOS Finder metadata.
+.DS_Store
