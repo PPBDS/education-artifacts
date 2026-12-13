@@ -1,6 +1,6 @@
 # Tutorial authoring guide
 
-This is the authoring guide for **"normal" tutorials**: the data science tutorials students do *after* they have learned the basic mechanics of their tools. **Read §1–§3 before writing anything** — the contract, the working model, and the shape of a single exercise are most of what you need. §4–§7 are reference.
+This is the authoring guide for **"normal" tutorials**: the data science tutorials students do *after* they have learned the basic mechanics of their tools. **Read §1–§3 before writing anything** — the contract, the working model, and the shape of a single exercise are most of what you need. §4–§7 are reference. Read it together with the [shared rules](../shared/guide.md) — prose, facts and links, formatting, code, data, figures, and numbers — which every artifact follows and this guide does not repeat.
 
 ## Contents
 
@@ -8,7 +8,7 @@ This is the authoring guide for **"normal" tutorials**: the data science tutoria
 2. **The model** — what a tutorial is for, and how students work (QMD + render + Live Server; one working chunk; almost never the R Terminal; caching).
 3. **The shape of one exercise** — the canonical question pattern, the `echo = TRUE` answer, the knowledge drop; question types.
 4. **Structure of a whole tutorial** — Introduction / topic / Summary sequences, the sequencing guard, commits, the analysis path.
-5. **Writing rules** — prompts to AI, knowledge drops, submission evidence, formatting.
+5. **Writing rules** — prompts to AI, knowledge drops, submission evidence, tutorial-specific prose and formatting.
 6. **Mechanics and checking** — chunk conventions, setup chunk, answer-chunk length, data handling, images, verbatim display, checking, DESCRIPTION.
 7. **Choosing topics** — the one project-specific part; points to your project's guide.
 
@@ -26,7 +26,7 @@ This guide is not specific to any one package. The same guidance applies to any 
 
 **Normal vs modeling tutorials.** Within the tutorials this guide governs, there is one recognized split. Most are **normal** tutorials — all of `misc.tutorials`, for instance — where we mostly don't care which code produces which result: students steer AI and judge the *output*. The Primer's example tutorials (tutorial 05 and higher in `primer.tutorials`) are **modeling** tutorials: there, especially in the first five or so, we *want* students to see — perhaps even type — the modeling code (`reg_linear()`, `plot_predictions()`), and questions deliberately use tools like `Cmd/Ctrl + Enter` and `Cmd/Ctrl + Shift + K` so students slow down and **look** at which code produces which result. That inverted emphasis is recorded in the Primer's own guide; this base guide describes the normal case.
 
-**This guide governs tutorials only.** Other artifacts a project may produce (textbook chapters, classroom exercises, slide decks) are **out of scope** here; each such artifact defines its own relationship to this guide. The Primer, for example, applies this guide to its tutorials but not to its prose book chapters.
+**This guide governs tutorials only.** Chapters have their own guide ([`../chapters/guide.md`](../chapters/guide.md)), and the rules every artifact shares are in [`../shared/guide.md`](../shared/guide.md). Other artifacts a project may produce (classroom exercises, slide decks) are **out of scope** here.
 
 Almost everything below is **universal** — true of any normal tutorial regardless of package. The one genuinely package-specific concern is **how a tutorial's topic is chosen** (see §7, *Choosing topics*): each project's own guide defines its topic model, so this guide only points there. A few rules state a **default value or cadence** a project may override on the record (per the contract above); those are noted inline.
 
@@ -247,8 +247,6 @@ Build topic sections from linked exercise units. A typical path:
 
 The final artifact should be a finished product with a meaningful result about the world, not just a completed worksheet — a published page or website for the common case, or simply the rendered local document when the tutorial puts nothing on the web.
 
-For histograms and other distribution plots, usually include the number of observations used in the plot, especially when missing values or filters may exclude rows. Put `n` in the subtitle, caption, or nearby knowledge drop so readers know whether they are seeing the full dataset or only available values.
-
 ### Summary exercises (standard sequence)
 
 1. **Final render, then commit and push — the evidence is the committed file's URL on GitHub.** Render one last time and check the finished product (a website's landing-page prose exercise comes before this). Commit and push. Then: *"Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below."* Our answer is the URL pattern, `https://github.com/your-username/<id>/blob/main/analysis.qmd` (`index.qmd` for a website). That link is our record of the whole file and proves the work is committed and pushed. Do **not** ask for a `show_file()` paste of the whole QMD: the bare call prints only the last chunk (see *Submission evidence*), and a `start = 0` paste of an entire file is long and teaches nothing. Do **not** add a separate "paste the URL of your repo" exercise; the file URL contains it. (Both rules date from October 2026; every tutorial in `misc.tutorials` and `ims.tutorials` follows them.)
@@ -315,7 +313,7 @@ CP/CR means **Copy/Paste the Command/Response**. Use CP/CR only for terminal or 
 
 **Showing our answer.** Almost every exercise should be followed — as the *first* thing after the student submits and clicks Continue — by **our answer**, in the §3 form (an unlabeled `echo = TRUE` chunk). Do not reproduce the student's submission, and — for any `show_file()` exercise (plot, printed result, or file) — do not show the `show_file()` call itself; just show the analysis code we expect, computed on the fly.
 
-**Fake the output of terminal commands you can't run in a chunk.** We almost *always* follow a question with our best guess at what the student will — or at least should — see. For R code that is the `echo = TRUE` answer chunk. For a bash/R-Terminal command whose result you cannot reproduce in a live chunk (`ls data`, `pwd`, render messages), you still show the answer: a ```` ```{.output} ```` block with your best guess at what the command prints — e.g., the file(s) `ls data` would list. Do not leave it as prose ("Your `data` directory should now include `X`"); show the faked output instead. Follow our answer with a `###` so the student presses Continue again before the knowledge drop. Keep our code concise and modern — always `|>`, never `%>%` — because the whole point is that the student studies it and compares it with their own.
+**Fake the output of terminal commands you can't run in a chunk.** We almost *always* follow a question with our best guess at what the student will — or at least should — see. For R code that is the `echo = TRUE` answer chunk. For a bash/R-Terminal command whose result you cannot reproduce in a live chunk (`ls data`, `pwd`, render messages), you still show the answer: a ```` ```{.output} ```` block with your best guess at what the command prints — e.g., the file(s) `ls data` would list. Do not leave it as prose ("Your `data` directory should now include `X`"); show the faked output instead. Follow our answer with a `###` so the student presses Continue again before the knowledge drop. Our code follows the shared code style ([shared rules](../shared/guide.md) §4), because the whole point is that the student studies it and compares it with their own.
 
 **The two `show_file()` usages — and how the faked answer differs.** `show_file()` is called one of two ways, and our faked answer differs by which:
 
@@ -342,23 +340,12 @@ library(tidyverse)
 
 **Two terminals, two roles.** The **R Terminal** is for `show_file()`, the occasional package install, and the occasional look at an intermediate object (see §2, *Almost everything happens in the QMD*); that last one's CP/CR is acceptable evidence. The **bash Terminal** carries the shell steps listed above. Prefer it for anything shell-shaped (create a `data/` directory and confirm with `ls`, not R-Terminal `dir.create()`), because building bash-Terminal fluency is itself a goal.
 
-### Prose
+### Prose and formatting
 
-- **Short sentences are good sentences.** One idea per sentence. Avoid semicolons almost entirely, in knowledge drops above all: where you would write one, end the sentence and start another. (Semicolons inside code, transcripts, and URLs are not prose.)
-- **Never delegate a step to memory.** A student may not remember an earlier tutorial, or may not have done it. Referring to one is fine ("the same steps as in GitHub Advanced"), but every command or click the student must perform appears in the exercise itself, in full. "Run the sign-in ritual from GitHub Advanced" is not an instruction.
-- **Every sentence teaches.** A sentence stays only if it gives a fact, tells the student what to notice, what to do, or why. Cut commentary on the tutorial itself ("There is no magic here --- the script says so itself"), reassurance, restatements of what the shown answer already shows, rhetorical flourishes, and road signs the student does not have to act on. Such sentences waste the student's time and teach her nothing.
+Prose, formatting, and tool names follow the [shared rules](../shared/guide.md) §1–§3. Two additions for tutorials:
 
-### Formatting conventions
-
-- Keyboard input and inline code: `backticks`
-- Package names in prose: bolded throughout, and the **first mention in a tutorial** is also linked to the package's gold-standard documentation site — usually the official package website (e.g. **[ggplot2](https://ggplot2.tidyverse.org/)**, **[dplyr](https://dplyr.tidyverse.org/)**). Later mentions stay bold with no repeated link. Do not link package names inside code.
-- Function names always include parentheses: `read_csv()`, not `read_csv`
-- Section/topic titles: sentence case
-- Document titles (the `analysis.qmd` title) use **Title Case** — e.g. `"Sampling"`, not `"sampling"`. (Distinct from section/topic headings, which stay sentence case.)
-- Terminal names are **capitalized, including the shell name**: `R Terminal` and `bash Terminal` — always a capital `T`, never "bash terminal".
-- VS Code's file sidebar is the **Explorer** — not "File Explorer", which is the Windows OS file manager.
-- Write **"Commit and push"**, never "Save and push" — saving is assumed (the AI does it), and you cannot push without committing first.
-- Abbreviation: CP/CR = Copy/Paste the Command/Response
+- The shared rule against semicolons applies to knowledge drops above all.
+- Abbreviation: CP/CR = Copy/Paste the Command/Response (see *Submission evidence*).
 
 ---
 
@@ -370,7 +357,7 @@ library(tidyverse)
 - **Number exercises and labels by hand.** learnr2 has no `make_exercise()` or `check_current_tutorial()`. `learnr2::check_tutorial()` reports a missing, inline, or duplicated label, but renumbers nothing.
 - **`#| echo: false` on every widget chunk** — `student_info()`, `question()`, `download_answers_button()`, `tutorial_options()` — so the student sees the widget, not the call. Our answer chunk is `#| echo: true`.
 - There is no global `echo` setting: each chunk says what it is. The routine `#| echo: true` chunk is our answer shown after the question (see §3 and *Submission evidence*).
-- **Per-chunk options use Quarto's `#| key: value` syntax on lines inside the chunk, not inline `, key = value` on the header.** So the answer chunk is
+- **Per-chunk options use Quarto's `#| key: value` syntax on lines inside the chunk** ([shared rules](../shared/guide.md) §4). So the answer chunk is
 
   ```
   ```{r}
@@ -381,8 +368,7 @@ library(tidyverse)
   ```
 
   not `{r section-name-N-answer, echo = TRUE}`. This is the canonical style across the curriculum, and `check_tutorial()` flags an inline label — use it for `echo`, `message`, `warning`, `cache`, `eval`, and every other chunk option. The only inline options that remain on the header line are `include = FALSE` on the setup chunk and the `child = ...` argument on info-section / download-answers child chunks.
-- Use the native pipe `|>` in all displayed code, never the magrittr `%>%`.
-- **Prefer a single pipe expression over intermediate variables.** In answer-chunk answer code, chain operations from source to result in one unbroken pipe rather than assigning partial results to named intermediate variables. Intermediate assignments obscure the data flow, add names that mean nothing outside their three-line scope, and make it harder for students to study the whole transformation at once. Break the chain only when a genuinely reusable object is created — one that appears in more than one downstream expression — or when a step is expensive enough to cache on its own.
+- **Code style** — the native pipe, one pipe expression over intermediate variables — follows the [shared rules](../shared/guide.md) §4. It matters most in answer chunks, which students study.
 - Images are plain Markdown, `![](images/thing.png){width=90%}` — no chunk, nothing to label or hide.
 - Avoid exercise code chunks in post-infrastructure tutorials. Use question chunks for evidence submissions and answer chunks for our example output.
 - Students evolve one working chunk per topic rather than adding a chunk per exercise; a finished `analysis.qmd` is the setup chunk plus roughly one chunk per topic (plus any separate data-download/preparation chunks). See *One evolving working chunk per topic* (§2).
@@ -420,15 +406,13 @@ read_csv("data/music.csv", show_col_types = FALSE)
 
 ### Data handling
 
-- Never depend on a fragile third-party URL at tutorial run time.
+- The general data rules — no fragile URLs at render time, the full dataset, no hidden limitations, recorded provenance — are in the [shared rules](../shared/guide.md) §5. What follows is specific to tutorials.
 - **A tutorial's own source data lives in a `data/` directory inside the tutorial folder** — `inst/tutorials/<name>/data/<file>`, next to `<name>.qmd` and alongside `images/`. The package's setup and answer chunks read it with the *same relative path a student writes* — `read_csv("data/music.csv")`, not `../../extdata/...` — because a tutorial renders with its own folder as the working directory. Putting the data where the student puts it makes our answer code identical to the student's code. Document each file's provenance in a short `data/README.txt` — and add that README to `.Rbuildignore` so the note stays in the repo but is not installed with the package (the data itself under `data/` still ships).
 - **Student-facing download URLs point at that same in-tutorial location on GitHub** (`.../raw/refs/heads/main/inst/tutorials/<name>/data/<file>`). Students download into their own project's `data/` directory and read `data/<file>`.
 - Students usually create their own `data/` directory inside their project and download or copy data there.
 - **Match the download instruction to where the tutorial sits in the sequence.** In a student's *earliest* data-science tutorials, an explicit, working command — `download.file("<url>", "data/<file>")` — is a helpful scaffold; giving it is fine. In later tutorials, just tell them to download the file from the stable URL into their `data/` directory and let them choose whether to run `download.file()` themselves or ask AI to fetch it — they will usually ask AI, which is fine. Either way, confirm with `ls data` and show that the file is now present. (A tutorial where the download *mechanics* are themselves the lesson always spells out the command.)
 - Shipping data inside `inst/tutorials/<name>/data/` means it is built into the package, which can push a data-heavy package over CRAN's size limit. That is an accepted trade-off for having the package's code match the student's; a project records how it handles distribution (CRAN or not) in its own guide.
-- Do not download from the web during tutorial compile/run. If an answer chunk needs data, load a small stable copy from the package.
-- For large data, create smaller teaching files and use lightweight evidence submissions rather than heavy answer-chunk computations.
-- If a teaching dataset is incomplete, sampled, capped, or otherwise artificial, do not hide that fact. Build an exercise path that lets students discover the limitation and reason about how it affects interpretation.
+- When a teaching dataset is incomplete, sampled, capped, or otherwise artificial, build an exercise path that lets students discover the limitation themselves (§4, *Analysis path*).
 
 ### Images
 

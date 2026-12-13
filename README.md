@@ -1,49 +1,93 @@
 # education-artifacts
 
-Guides that explain to AI agents how to construct education artifacts — tutorials
-now, and other kinds of teaching material as the collection grows. They are shared
-publicly so others can read, borrow, and adapt them.
+Guidance for AI agents that build education artifacts for the
+[PPBDS](https://github.com/PPBDS) projects: the tutorials, book chapters, and class
+exercises we teach data science with. It is shared publicly so others can read,
+borrow, and adapt it.
 
-The guides are plain Markdown and are not tied to any one AI tool. To use one, point
-your agent at it from whatever instruction file that agent reads (`AGENTS.md`,
-`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, …), or paste it in
-directly.
+The guides are plain Markdown and are not tied to any one AI tool. A project points
+its agent here from whatever instruction file that agent reads (`AGENTS.md`,
+`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, …).
 
-The repo is organized **by artifact type**: each kind of artifact gets its own
-top-level folder, holding a `README.md` that routes to the right guide and the
-guide itself.
+## The artifacts
 
-## Contents
+**Tutorials.** Interactive learnr2 lessons that ship inside R packages. A student
+works through them at their own pace. Each step has the student direct an AI to
+change a QMD file, render it, and paste evidence of what they did. Then the page
+shows our answer and a short "knowledge drop".
 
-### `tutorials/` — learnr2 data science tutorials
+**Chapters.** Book chapters, usually paired with a tutorial on the same topic,
+though a chapter can stand alone. A tutorial is concise by nature: its explanations
+are brief and its detail is limited. A chapter is the opposite. It is about the
+length of a short textbook chapter, like those in
+[*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/), and it
+explains the same material slowly and in depth, with fuller examples than a
+tutorial can hold. A paired chapter contains essentially every word of its
+tutorial. The test of a pair: a student who is stuck on the tutorial reads the
+chapter, and the tutorial then becomes almost trivial.
 
-These are working guides, not idealized examples written for show: they are the
-actual files in use. They contain project-specific references (package names,
-dated decisions, on-the-record overrides) precisely because that's what a real
-working instruction file looks like.
+**Exercises.** Class exercises that students work in small groups during class
+meetings, built from a tutorial/chapter pair. Not yet covered here.
 
-The guides are **layered**: [`tutorials/guide.md`](tutorials/guide.md) is the
-general guide for authoring "normal" data science tutorials, and the project guides
-build on it rather than repeating it. [`tutorials/README.md`](tutorials/README.md)
-is the **overview/map** that explains which of the three guides applies to which
-package — start there.
+## What you will be asked to do
 
-| File | Scope | What it covers |
-|------|-------|----------------|
-| [`tutorials/guide.md`](tutorials/guide.md) | General — any learnr2 data science tutorial | The base authoring guide for "normal" (post-infrastructure) tutorials: the AI-era philosophy, tutorial structure, the render + Live Server workflow, exercise rhythm, question types, knowledge drops, code-chunk conventions, the setup chunk, data handling, and formatting. Originated in [vscode.tutorials](https://github.com/PPBDS/vscode.tutorials); not specific to it. It is the default contract for every tutorial: `misc.tutorials`, the Primer, and any future package follow it outright, and the infrastructure packages (`vscode.tutorials`, `tutorial.helpers`) follow it with two recorded departures (no analysis arc; an early-tutorials mechanics exception). |
+Requests come in three shapes:
 
-**The other two guides live in their own repos, not here** — each is specific to one project and builds on the base guide above:
+1. **Chapter → tutorial.** "Here is a book chapter. Make a tutorial." The chapter
+   may be from someone else's book (*Introduction to Modern Statistics*, the
+   **tidycensus** book) or one of ours.
+2. **Tutorial → chapter.** "Here is a tutorial. Make a book chapter." For example,
+   a chapter to pair with a `vscode.tutorials` tutorial.
+3. **Topic → both.** "We want to teach selection effects using baseball data. Make
+   a chapter and a tutorial." Expect back-and-forth with the person before writing
+   anything, to find a good example and dataset.
 
-- **`vscode.tutorials`** — the infrastructure / mechanics tutorials that teach the tools the base guide *assumes*; its guide reads in the base guide and records its two departures: <https://github.com/PPBDS/vscode.tutorials/blob/main/CLAUDE.md>
-- **Preceptor's Primer** — its chapters (`book/`) and tutorials (`primer.tutorials/`), as a root index plus `guide/` parts read on demand: <https://github.com/PPBDS/primer/blob/main/CLAUDE.md>
+## Start here
 
-Only the shared **base tutorial guide** lives in this repo; the [overview map](tutorials/README.md) routes to all three.
+Whatever you are building, read the [shared rules](shared/guide.md): prose,
+facts and links, formatting, code, data, figures, and numbers. Then read the guide
+for your artifact:
 
-These guides come from projects under the [PPBDS](https://github.com/PPBDS)
-GitHub organization:
+| You are building… | Read |
+|---|---|
+| a tutorial | [`tutorials/guide.md`](tutorials/guide.md) |
+| a chapter | [`chapters/guide.md`](chapters/guide.md) |
+| an exercise | not yet written |
 
-- **vscode.tutorials** — package site: <https://ppbds.github.io/vscode.tutorials/>
-- **Preceptor's Primer** — book: <https://ppbds.github.io/primer/> · tutorials: <https://ppbds.github.io/primer/tutorials/>
+Then read your project's own guide, which the project's instruction file points to.
+
+## How projects use this repo
+
+The guides here are the **default contract**. A project's own guide reads them in
+first, then adds only what is specific to that project. It may depart from a rule
+here only by an **explicit, on-the-record override**: stated in its own guide,
+named as a departure, and justified. Silent divergence is a bug. A lesson that
+applies to every project gets fixed here, not in the project.
+
+The projects that build on this repo:
+
+- **`misc.tutorials`, `ims.tutorials`, `tidycensus.tutorials`**: tutorials that
+  follow the tutorial guide with few or no departures.
+- **`vscode.tutorials`** (and `tutorial.helpers`' own tutorials): the
+  infrastructure tutorials that teach the tools every other tutorial assumes. They
+  follow the tutorial guide with two recorded departures: no analysis arc, and a
+  mechanics exception in the first few tutorials.
+- **Preceptor's Primer** (`primer`, `primer.tutorials`, `primer.exercises`): its
+  book chapters, tutorials, and class exercises. Everything built on the Cardinal
+  Virtues (Wisdom, Justice, Courage, Temperance), Preceptor and Population Tables,
+  and the Data Generating Mechanism is specific to the Primer and lives there.
+
+## Layout
+
+One folder per kind of artifact, each holding that artifact's guide, plus the
+rules they share:
+
+```
+README.md            this file
+shared/guide.md      the rules every artifact follows
+tutorials/guide.md   the tutorial guide
+chapters/guide.md    the chapter guide
+```
 
 ## License
 
