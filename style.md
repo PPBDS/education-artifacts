@@ -1,6 +1,6 @@
-# Shared rules for every artifact
+# Style rules
 
-These rules apply to every artifact this repo covers: tutorials, chapters, and, once their guide exists, exercises. Read this file along with the guide for the artifact you are building. The artifact guides do not repeat these rules. They add their own, and they say so explicitly wherever they depart from one of these. A project may override a rule here the same way: on the record, in its own guide, with a reason.
+These rules cover the prose, facts, formatting, code, data, figures, and numbers of every tutorial. Read this file along with the [tutorial guide](guide.md), which does not repeat these rules. A project may override a rule here the same way as one in the guide: on the record, in its own guide, with a reason.
 
 ## Contents
 
@@ -23,7 +23,7 @@ These rules apply to every artifact this repo covers: tutorials, chapters, and, 
   - hedging filler (*"It might be worth noting that…"*, *"As we mentioned before…"*, *"It is important to recognize that…"*);
   - self-negating tails (*"X is the habit we want to build, not the habit you have to justify"*: keep the positive statement, cut the tail);
   - restatements of what the reader has just seen or done.
-- **Never delegate a step to memory.** A reader may not remember an earlier tutorial or chapter, or may not have done it. Referring to one is fine (*"the same steps as in GitHub Advanced"*), but every command or click the reader must perform appears in full where it is needed. *"Run the sign-in ritual from GitHub Advanced"* is not an instruction.
+- **Never delegate a step to memory.** A reader may not remember an earlier tutorial, or may not have done it. Referring to one is fine (*"the same caching steps as in the previous tutorial"*), but every command or click the reader must perform appears in full where it is needed. *"Cache the data the way you did last time"* is not an instruction.
 
 ## 2. Facts and links
 
@@ -34,8 +34,8 @@ These rules apply to every artifact this repo covers: tutorials, chapters, and, 
 
 - **Code in prose.** Keyboard input, inline code, object names, and file names go in `backticks`.
 - **Function names** always include parentheses: `read_csv()`, not `read_csv`.
-- **Package names** in prose are bold throughout. The first mention in each tutorial or chapter is also linked to the package's own documentation site, or its GitHub page when it has no site; CRAN is the fallback (e.g. **[ggplot2](https://ggplot2.tidyverse.org/)**, **[dplyr](https://dplyr.tidyverse.org/)**). Later mentions stay bold, with no repeated link. Package names are never in backticks in prose, and never bold or linked inside code, including strings such as a plot caption.
-- **Titles and headings.** A document's title (a chapter, an `analysis.qmd`) is in Title Case: `"Sampling"`, not `"sampling"`. Section and subsection headings are in sentence case.
+- **Package names** in prose are bold throughout. The first mention in each tutorial is also linked to the package's own documentation site, or its GitHub page when it has no site; CRAN is the fallback (e.g. **[ggplot2](https://ggplot2.tidyverse.org/)**, **[dplyr](https://dplyr.tidyverse.org/)**). Later mentions stay bold, with no repeated link. Package names are never in backticks in prose, and never bold or linked inside code, including strings such as a plot caption.
+- **Titles and headings.** A document's title (a tutorial, an `analysis.qmd`) is in Title Case: `"Sampling"`, not `"sampling"`. Section and subsection headings are in sentence case.
 - **Tool names.**
   - Terminal names are capitalized, including the shell name: `R Terminal` and `bash Terminal`, never "bash terminal".
   - VS Code's file sidebar is the **Explorer**, not "File Explorer" (that is the Windows file manager).
@@ -62,7 +62,7 @@ These rules apply to every artifact this repo covers: tutorials, chapters, and, 
 
 - **Title**: the variables shown, short and declarative. *"Height by Sex Among USMC Recruits"*.
 - **Subtitle**: the takeaway, the one thing a reader should remember. *"Male recruits are on average about 16 cm taller than female recruits"*. Without a subtitle, a plot just shows data.
-- **Caption**: the data source, with the year range when relevant. *"Source: NHANES via primer.data"*.
+- **Caption**: the data source, with the year range when relevant. *"Source: American Community Survey, 2018–2022"*.
 - **Axis labels**: human-readable, with units. *"Height (cm)"*, not *"height"*.
 
 **Labels read the way a person says the value.**
