@@ -1,7 +1,6 @@
 # education-artifacts
 
-Guidance for AI agents that build education artifacts for the
-[PPBDS](https://github.com/PPBDS) projects: the tutorials, book chapters, and class
+Guidance for AI agents that build education artifacts: the tutorials, book chapters, and class
 exercises we teach data science with. It is shared publicly so others can read,
 borrow, and adapt it.
 
@@ -12,7 +11,7 @@ its agent here from whatever instruction file that agent reads (`AGENTS.md`,
 ## The artifacts
 
 **Tutorials.** Interactive learnr2 lessons that ship inside R packages. A student
-works through them at their own pace. Each step has the student direct an AI to
+works through them at their own pace. Most steps have the student direct an AI to
 change a QMD file, render it, and paste evidence of what they did. Then the page
 shows our answer and a short "knowledge drop".
 
@@ -24,7 +23,7 @@ length of a short textbook chapter, like those in
 explains the same material slowly and in depth, with fuller examples than a
 tutorial can hold. A paired chapter contains essentially every word of its
 tutorial. The test of a pair: a student who is stuck on the tutorial reads the
-chapter, and the tutorial then becomes almost trivial.
+chapter, and then the tutorial then becomes almost trivial.
 
 **Exercises.** Class exercises that students work in small groups during class
 meetings, built from a tutorial/chapter pair. Not yet covered here.
@@ -34,8 +33,13 @@ meetings, built from a tutorial/chapter pair. Not yet covered here.
 Requests come in three shapes:
 
 1. **Chapter → tutorial.** "Here is a book chapter. Make a tutorial." The chapter
-   may be from someone else's book (*Introduction to Modern Statistics*, the
-   **tidycensus** book) or one of ours.
+   may be from someone else's book, such as
+   [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin, or
+   [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker, or it may be one of ours. See current examples:
+   [`ims.tutorials`](https://github.com/PPBDS/ims.tutorials), with one tutorial
+   per chapter of *Introduction to Modern Statistics*, and
+   [`tidycensus.tutorials`](https://github.com/PPBDS/tidycensus.tutorials), with one
+   tutorial per chapter of *Analyzing US Census Data*.
 2. **Tutorial → chapter.** "Here is a tutorial. Make a book chapter." For example,
    a chapter to pair with a `vscode.tutorials` tutorial.
 3. **Topic → both.** "We want to teach selection effects using baseball data. Make

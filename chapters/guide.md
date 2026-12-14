@@ -15,7 +15,7 @@ This is the authoring guide for **chapters**: book chapters, usually paired with
 
 ## 1. Scope and contract
 
-This guide governs every chapter we write, in any Quarto book in this ecosystem. It does **not** govern other people's books — *Introduction to Modern Statistics*, the **tidycensus** book — that we turn into tutorials. Those chapters are source material (see §3).
+This guide governs every chapter we write, in any Quarto book in this ecosystem. It does **not** govern other people's books that we turn into tutorials, such as [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin, or [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. Those chapters are source material (see §3).
 
 **This guide is the default contract.** A project may override a rule, but only explicitly: stated in its own guide, named as a departure from this one, and justified. Silent divergence is a bug. The Primer, for example, gives every example chapter its Cardinal Virtues structure (Wisdom, Justice, Courage, Temperance), a paired predictive/causal question, and Preceptor and Population Tables. All of that lives in the Primer's own guide, not here.
 
