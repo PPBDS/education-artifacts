@@ -17,7 +17,7 @@ This is the authoring guide for **learnr2 tutorials**: the data science tutorial
 
 ## 1. Scope and contract
 
-This guide is not specific to any one package. It applies to every **learnr2** tutorial package in the organization, such as `ims.tutorials` and `tidycensus.tutorials`, and to any future one.
+This guide is not specific to any one package. It applies to every **learnr2** tutorial package in the organization, such as `openintro.modern` and `walker.census`, and to any future one.
 
 **This guide is the default contract for every such tutorial.** Every tutorial follows everything here by default. A project may override a rule — but the override must be **explicit**: stated in that project's own guide, its `PROJECT-GUIDE.md` (see *The project guide*, below), named as a departure from this base, and justified. Silent divergence is a bug. A project's guide reads in and accepts this file first, then adds only what is specific to that project or overrides it on the record.
 
@@ -32,9 +32,9 @@ The contract runs both ways. A tutorial may assume anything on this list and not
 
 **Two ways to work.** Students can do the tutorials in either of two environments, and a tutorial must work in both. **Locally**, they install VS Code, R, Quarto, and Git on their own computer and work there. **In the cloud**, they use a GitHub Codespace: VS Code running in a web browser, on a computer that GitHub provides, so nothing needs to be installed on their own machine. Either way, students see the same editor, the same two terminals, and the same files. Knowing Codespaces is not an assumed skill, so tutorials never name an environment (see §4, *Introduction exercises*).
 
-Almost everything below is **universal** — true of any tutorial regardless of package. What a project guide adds is its source and that source's license, any default a rule leaves to it (such as the number of exercises), and its departures.
+Almost everything below is **universal** — true of any tutorial regardless of package. What a project guide adds is its source and that source's license, any default a rule leaves to it (such as its reference tutorial), and its departures.
 
-**Project layout.** Tutorials are **learnr2** Quarto documents shipped inside an R package (e.g. `ims.tutorials`, `tidycensus.tutorials`), living in `inst/tutorials/<name>/<name>.qmd`:
+**Project layout.** Tutorials are **learnr2** Quarto documents shipped inside an R package (e.g. `openintro.modern`, `walker.census`), living in `inst/tutorials/<name>/<name>.qmd`:
 
 ```
 inst/tutorials/<name>/
@@ -50,7 +50,7 @@ Every tutorial collection has a file named `PROJECT-GUIDE.md` at the root of its
 It contains:
 
 1. **A link to this repo**, first, stating that this guide and the style rules are the default contract and win wherever the project guide is silent.
-2. **What this guide leaves to the project**: the sources and their licenses (which decide how much text and how many figures a tutorial may copy), the topic model (§7, *Choosing topics*), the reference tutorial to copy, the evidence form for plots, and any default value or cadence the project sets.
+2. **What this guide leaves to the project**: the sources and their licenses (which decide how much text and how many figures a tutorial may copy), the topic model (§7, *Choosing topics*), the reference tutorial to copy, and any default value or cadence the project sets.
 3. **Every departure from this guide or the style rules.** Each one is labeled as a departure, cites the rule it departs from, says what the project does instead, and gives the reason. A known gap that is not yet fixed is recorded the same way, labeled as not yet done. When a tutorial breaks a rule and the project guide records no departure, either the tutorial or the project guide is wrong.
 
 Two mechanics:
@@ -73,7 +73,7 @@ This guide distills three articles. The first two come from the older **tutorial
 | Who writes the code? | Students, in exercise chunks, built line by line with hints | Students type at least 90% of the book's code | The AI; students check its output | **The AI** (§2) |
 | Concept questions | Written questions with a model answer | — | Written questions, so students can check the AI's work | **None as quizzes**: no multiple-choice or quiz questions; concepts go in knowledge drops (§3) |
 | Libraries | One exercise per library | One exercise per library and per dataset | One chunk, optionally split | One chunk (§4); a project may split them on the record |
-| Topics per tutorial | Many short ones (about 10 minutes each) | — | At most two | Project-defined (§7) |
+| Topics per tutorial | Many short ones (about 10 minutes each) | — | At most two | Two (§4) |
 | Our answer | Hidden answer chunk | — | Output shown; code optional | Code and output, `echo = TRUE` (§3) |
 | Knowledge-drop placement | Best before the question | — | Best before the question | After our answer, before the question only when context is needed (§5) |
 
@@ -109,15 +109,15 @@ Within a topic, students do *not* accumulate a new code chunk per exercise. They
 
 Students do their work by prompting the AI agent to edit `analysis.qmd`, then rendering and reading the HTML — so a tutorial should (almost) never ask a student to *do* something in the R Terminal. The standing exceptions are `show_file()`, used to submit the contents of a file or chunk as evidence, and the occasional R-package install. Inspecting an intermediate object is also a legitimate move — typing `x` in the R Terminal to look at the tibble the QMD just built, especially in early or new-skill tutorials — but keep it occasional rather than routine. We do **not** add an explicit step to load `library(learnr2)` — it is an assumed skill (§1) — but we always include the standing reminder that *if `show_file()` fails, it is probably because `library(learnr2)` has not been loaded in the R Terminal.* There are no other "load `library(...)` in the R Terminal" exercises — every library the analysis needs goes in the QMD's setup chunk, and every result the student inspects comes from the render.
 
-### Caching — every tutorial, once
+### Caching — when a chunk is slow
 
 - `#| cache: true` is a **render-time** feature — the cache is created during `quarto render`, not by running code interactively. The first render with caching takes noticeably longer; subsequent renders load from disk.
-- **Every tutorial walks students through caching at least once.** Caching is a core concept worth reinforcing in every tutorial, exactly as the `.gitignore` step is — not a mere optimization to reach for only when a tutorial happens to be slow. Place the caching exercise on an expensive chunk, generally somewhere in the middle of the tutorial (it can go elsewhere). Tutorials with several expensive visualizations or data-preparation chunks may cache more than once.
+- **Cache a chunk only when it is slow.** A tutorial that requests data from an API, downloads a large file, or runs a long simulation or model fit caches that chunk, so it does not re-run on every render. A tutorial with nothing slow does not cache: an arc on a fast chunk is ritual. A tutorial with several slow chunks may cache more than once.
 - **Caching follows a standard three-exercise arc — never folded into another step.** Adding `#| cache: true` is a *refactoring* discipline, never combined with building, using, or copying the artifact. The setup is that the student has just built an artifact (function, fitted model, expensive tibble) and used it — either in a single chunk that defines and uses, or in two chunks where the to-be-cached one is followed by a working chunk that exercises it. The three-exercise arc that follows is:
   1. **Clean up.** Strip everything except the artifact's definition from the to-be-cached chunk. If the use of the artifact sits at the bottom of the same chunk, delete the use lines. If the use sits in a separate working chunk *after* the to-be-cached chunk, delete that whole working chunk. Either way, the last chunk of the QMD is now the cleaned-up to-be-cached chunk, holding only the definition and ready for `#| cache: true`. The question is `show_file("analysis.qmd")` → CP/CR, verifying the chunk is clean.
   2. **Cache and render.** Add `#| cache: true` to the chunk. Render the QMD. Rendering creates an `analysis_cache/` directory next to the QMD — the visible evidence that caching is wired up. The question is `ls` in the **bash Terminal** → CP/CR, verifying `analysis_cache` is now present in the file listing.
   3. **Edit `.gitignore`.** Mention (briefly) that the editor's Source Control change count has jumped because the new cache directory just appeared. Adding `analysis_cache` to `.gitignore` makes it drop back. The question is `show_file(".gitignore")` → CP/CR, verifying the edit.
-- A tutorial's *first* cache uses the full three-exercise arc. If the tutorial caches a *second* artifact later, the `.gitignore` step is already done, so the second cache is just steps 1 and 2.
+- A tutorial's *first* cache uses the full three-exercise arc. A *second* cache is **one exercise**: clean up the chunk and add `#| cache: true` in the same prompt, then render. The student has done the arc once, and the `.gitignore` step is already done. The evidence is `show_file("analysis.qmd")` → CP/CR, which shows the cleaned-up chunk with its `#| cache: true`.
 - After a cache arc, the student's working chunk is gone (cleanup deleted its contents). The next analytical exercise needs to **start a new working chunk**, not "modify the working chunk." Word the prompt accordingly.
 
 ---
@@ -200,10 +200,12 @@ The second is **any question whose answer is a URL** (the repo page, the publish
 
 ## 4. Structure of a whole tutorial
 
+**Length: 25 to 35 exercises, aiming for 30.** A tutorial takes students 30 to 60 minutes. The count includes the Introduction and the Summary, and it is the same for every collection. Exercises vary in time, so a tutorial of slow exercises, such as API requests or maps, sits near 25, and one of quick ones near 35.
+
 Every tutorial follows this order:
 
 1. **Introduction** — overview of packages/functions covered; exercises to set up the repo, QMD, and libraries.
-2. **Topic sections** — the *topics* are project-defined (see §7, *Choosing topics*, and your project's guide). Each section starts from data, follows an exploratory path, and ends with a plot, built in one exercise and improved in the next, whose subtitle states the takeaway.
+2. **Two topic sections**, of roughly equal length, about 12 to 14 exercises each. What the topics are is project-defined (see §7, *Choosing topics*, and your project's guide). Each section starts from data, follows an exploratory path, and ends with a plot, built in one exercise and improved in the next, whose subtitle states the takeaway.
 3. **Summary** — mirrors the Introduction in past tense; if the tutorial publishes a result to the web, it finishes with the publish step and the resulting URL (and, for GitHub-based tutorials, a final commit/push).
 
 **Don't quiz concepts the student hasn't reached.** In a sequenced tutorial set — especially one paired with a book — a tutorial's questions may only ask about concepts introduced in its own chapter or an earlier one. Never build an exercise on a concept the curriculum introduces later. (Light forward-pointers in knowledge-drop prose — "you will see this again when we reach X" — are a separate judgment call; keep them rare, per *no road signs*.) Which concept is introduced where is project-specific; consult the project's guide for the schedule.
@@ -224,27 +226,33 @@ Keep introductions short. Avoid repeating details that the exercises will teach.
 
 ### Topic exercises
 
+**The shape of a topic.** Every topic follows the same five steps:
+
+1. **Get the data and print it, in one chunk.** Load it from a package, read a downloaded file, or make the request. A chunk whose package reports what it is doing in messages, as API packages do, gets `#| message: false`.
+2. **Refine the data while it is still the last chunk**, one exercise per change: a request's arguments, a filter, the columns kept.
+3. **Cache it, if the chunk is slow** (§2, *Caching*). After the cache arc, "Start a new chunk" begins the working chunk. A fast data chunk is not cached, and the same chunk goes on evolving.
+4. **Explore in the working chunk:** a count, a table, a rough plot, then the improved plot whose subtitle states the takeaway (*Analysis path*, below).
+5. **Commit**, unless this is the last topic (*Git commit exercises*, below).
+
+The rest of this section, and *Analysis path*, fill in these steps.
+
 - Begin by getting data into the student's project. Often this means asking AI to create `data/`, download a file from a stable URL, and record where it came from.
 - Ask for one concrete edit per exercise. Do not micromanage individual R function arguments unless the detail is pedagogically important.
 - Render after every meaningful edit. The rendered HTML is the student's feedback loop.
-- Somewhere in the topic sections, include the **caching arc** (see §2, *Caching*): three separate exercises that clean up an expensive chunk, add `#| cache: true` and render, then add the cache directory to `.gitignore`. Every tutorial does this at least once.
+- If a chunk is slow, include the **caching arc** (see §2, *Caching*): three separate exercises that clean up the chunk, add `#| cache: true` and render, then add the cache directory to `.gitignore`. A tutorial with nothing slow has no arc.
 - Use several linked exercises to build an analysis path: inspect the data, notice a pattern or problem, refine the data, make a rough plot, then improve it and state its takeaway in the subtitle.
 - The final section should make the rendered artifact look good enough to publish (whether or not the tutorial actually publishes it).
 - Before including a visualization exercise, ask what it shows that the preceding table or exercise did not. If the answer is nothing new — the same finding in a different form — cut the exercise and communicate the finding in the table's knowledge drop instead.
 
 ### Git commit exercises
 
-Each topic section should end with a dedicated commit exercise placed as the last exercise in that section, after the final plot or analysis output. Do not fold it into another exercise. This per-section cadence is the **default**; a project may override it on the record.
+Every topic but the last ends with a dedicated commit exercise, placed as the last exercise in that section, after the final plot or analysis output. Do not fold it into another exercise. The last topic has no commit: the Summary's final commit (*Summary exercises*, step 1) closes it, so students never commit twice in quick succession. In a two-topic tutorial, a commit closes the first topic, and the Summary's commit closes the second.
 
 The exercise asks students to commit `analysis.qmd` with a specific descriptive message. Students may use any of three methods — all are acceptable:
 
 - **AI agent**: "Ask AI to stage `analysis.qmd`, commit with the message `"Add X analysis"`, and push to GitHub."
 - **VS Code Source Control panel**: click the branch icon in the sidebar, stage the file, enter the message, and sync.
 - **Command line**: `git add analysis.qmd && git commit -m "Add X analysis" && git push` in a bash Terminal.
-
-For GitHub-based tutorials (almost all of them), the Summary commit exercise (sequence step 3) should say "commit any remaining changes" — by that point the main content is already committed section by section.
-
-Exception: if the tutorial has only one or two topic sections and the Summary's commit would cover all outstanding work, the final topic-section commit may be omitted to avoid asking students to commit twice in quick succession.
 
 ### Analysis path
 
@@ -324,14 +332,15 @@ CP/CR means **Copy/Paste the Command/Response**. Use CP/CR only for terminal or 
 
 **The evidence forms.** Pick the form by what the exercise does. **There is no copy-from-HTML form.**
 
-- **Anything done in the QMD → `show_file("analysis.qmd")`** (CP/CR) — the default, and by far the most common. The student edits the working chunk and renders to see the result in the HTML (that is their feedback loop), then submits the chunk's *code*, so their code and our `echo = TRUE` answer sit side by side. This holds **whatever the chunk produces** — a plot, a printed tibble, a `summary()`, a `dbListTables()`, a lazy-table preview, a single collected value. A printed result is submitted exactly like a plot; do **not** ask the student to copy output from the HTML, and do **not** treat "printed data" as a separate form. (R Terminal.)
+- **A plot or map → a screenshot.** The student renders, then takes a screenshot of the plot in the rendered page and pastes it: a screenshot question (below). The picture is what the exercise is about, so the student's plot and our `echo = TRUE` answer, code and plot, sit side by side.
+- **Anything else done in the QMD → `show_file("analysis.qmd")`** (CP/CR) — the default, and by far the most common. The student edits the working chunk and renders to see the result in the HTML (that is their feedback loop), then submits the chunk's *code*, so their code and our `echo = TRUE` answer sit side by side. This holds **whatever else the chunk produces** — a printed tibble, a `summary()`, a `dbListTables()`, a lazy-table preview, a single collected value. Do **not** ask the student to copy printed output from the HTML, and do **not** treat "printed data" as a separate form. (R Terminal.)
 - **File contents → `show_file()`** (CP/CR) — `show_file(".gitignore")` and other files without code chunks, which print whole. A variant of the above. (R Terminal.)
 - **File-set change or operational step → bash Terminal command → CP/CR.** When the exercise mostly changes the set of files (or is best examined from the shell): `ls` after creating `data/` or after a cache directory appears, plus `quarto render`, `quarto publish gh-pages`, `git add/commit/push`, `pwd`. The student runs the one command in the bash Terminal; the command and its response are the evidence.
 - **Commit and push → `git log --oneline -3` in the bash Terminal → CP/CR.** A mid-tutorial commit question gives the commit message in a ```` ```default ```` block, then asks for `git log --oneline -3`; our answer is a faked `{.output}` log whose top line carries that message. Never *"CP/CR, or write a short note describing how you committed and pushed"*: prose proves nothing. The Summary's final commit is evidenced by the committed file's GitHub URL instead (see *Summary exercises*).
 
-**Screenshot questions, and the how-to.** Under learnr2 a package may collect a screenshot instead (`allow_image = TRUE, allow_text = FALSE`), for example for every plot and map, or for web pages and other things that do not copy as text. Each package's guide says when. Taking a screenshot and pasting it is an assumed skill (§1), so no tutorial explains it, repeats the key combinations, or paraphrases them. The question just says what to capture: *"Take a screenshot of the plot in your rendered page and paste it below."*
+**Screenshot questions, and the how-to.** A screenshot question adds `allow_image = TRUE, allow_text = FALSE` to `question()`. It is the evidence for every plot and map, and for web pages and other things that do not copy as text. Taking a screenshot and pasting it is an assumed skill (§1), so no tutorial explains it, repeats the key combinations, or paraphrases them. The question just says what to capture: *"Take a screenshot of the plot in your rendered page and paste it below."*
 
-**Showing our answer.** Almost every exercise should be followed — as the *first* thing after the student submits and clicks Continue — by **our answer**, in the §3 form (an unlabeled `echo = TRUE` chunk). Do not reproduce the student's submission, and — for any `show_file()` exercise (plot, printed result, or file) — do not show the `show_file()` call itself; just show the analysis code we expect, computed on the fly.
+**Showing our answer.** Almost every exercise should be followed — as the *first* thing after the student submits and clicks Continue — by **our answer**, in the §3 form (an unlabeled `echo = TRUE` chunk). Do not reproduce the student's submission, and — for any `show_file()` exercise (printed result or file) — do not show the `show_file()` call itself; just show the analysis code we expect, computed on the fly.
 
 **Fake the output of terminal commands you can't run in a chunk.** We almost *always* follow a question with our best guess at what the student will — or at least should — see. For R code that is the `echo = TRUE` answer chunk. For a bash/R-Terminal command whose result you cannot reproduce in a live chunk (`ls data`, `pwd`, render messages), you still show the answer: a ```` ```{.output} ```` block with your best guess at what the command prints — e.g., the file(s) `ls data` would list. Do not leave it as prose ("Your `data` directory should now include `X`"); show the faked output instead. Follow our answer with a `###` so the student presses Continue again before the knowledge drop. Our code follows the shared code style ([style rules](style.md) §4), because the whole point is that the student studies it and compares it with their own.
 
@@ -373,7 +382,7 @@ Prose, formatting, and tool names follow the [style rules](style.md) §1–§3. 
 
 ### Code chunk conventions
 
-- **Every chunk has a `#| label:` on its own line inside the chunk**, never the inline `{r label}` form. The question chunk is `section-name-N` and our answer chunk `section-name-N-answer` (`billboard-3`, `billboard-3-answer`; some older tutorials still say `-test`). A question's label is the key its saved answer is stored under, so renaming one resets that question for every student.
+- **Every chunk has a `#| label:` on its own line inside the chunk**, never the inline `{r label}` form. The question chunk is `section-name-N` and our answer chunk `section-name-N-answer` (`billboard-3`, `billboard-3-answer`). A question's label is the key its saved answer is stored under, so renaming one resets that question for every student.
 - **Number exercises and labels by hand.** learnr2 has no `make_exercise()` or `check_current_tutorial()`. `learnr2::check_tutorial()` reports a missing, inline, or duplicated label, but renumbers nothing.
 - **`#| echo: false` on every widget chunk** — `student_info()`, `question()`, `download_answers_button()`, `tutorial_options()` — so the student sees the widget, not the call. Our answer chunk is `#| echo: true`.
 - There is no global `echo` setting: each chunk says what it is. The routine `#| echo: true` chunk is our answer shown after the question (see §3 and *Submission evidence*).
@@ -446,7 +455,7 @@ Some tutorials have students request data live, from an API that needs a key, su
   # write_rds(born_in_mexico, "data/born_in_mexico.rds")
   born_in_mexico <- read_rds("data/born_in_mexico.rds")
   ```
-  Keep a script that re-runs every recorded request and reports whether each result is the same as the saved file ([`tidycensus.tutorials/tools/check_saved_data.R`](https://github.com/learnr2-tutorials/tidycensus.tutorials/blob/main/tools/check_saved_data.R) is one), and run it after writing a tutorial.
+  Keep a script that re-runs every recorded request and reports whether each result is the same as the saved file ([`walker.census/tools/check_saved_data.R`](https://github.com/learnr2-tutorials/walker.census/blob/main/tools/check_saved_data.R) is one), and run it after writing a tutorial.
 - **The saved object has the name the student gives theirs**, so our answer chunks are the code a student writes.
 - **Our answer to a request exercise is not a live chunk.** It is the chunk's code in a ```` ```{.output} ```` block, followed, when the exercise prints the result, by a live `#| echo: false` chunk that prints the saved object.
 - **Sort a request whose rows come back in no fixed order**, in the prompt and in the recorded request, so the student's first rows match ours and the check script does not report a difference.
@@ -524,7 +533,7 @@ When changing or creating subject-area tutorials, use an AI agent iteratively:
 
 ### Checking a tutorial
 
-**Render early and often.** Run `learnr2::render_tutorials("inst/tutorials/<name>")` after essentially every change, not just at the end — it is the fastest way to catch a broken chunk, a stray warning, or output that no longer matches the prose. A tutorial should render in **not much more than 15 seconds**; if it takes much longer, treat that as a signal (an uncached expensive chunk, an accidental web call) worth fixing.
+**Check statically after every change. Render only when asked.** Run `learnr2::check_tutorial("inst/tutorials/<name>")` after every change. It is fast and catches broken labels, missing `echo: false`, and boilerplate errors. A real render is slow, so do one only when the person you are working for asks; CI renders every tutorial on every push. A tutorial should render in **not much more than 15 seconds**. If it takes much longer, treat that as a signal (an uncached slow chunk, an accidental web call) worth fixing.
 
 **Always confirm numbering after adding, deleting, or reordering exercises.** Exercise headers (`### Exercise N`) and chunk labels (`section-name-N`, `section-name-N-answer`) must stay sequential and in sync within each section. Confirm it by reading the file; `learnr2::check_tutorial()` reports a missing or duplicated label but does not renumber.
 
@@ -551,7 +560,7 @@ Every tutorial starts from a source. Most often it is a book chapter. It can als
 - **Title**: the chapter title in Title Case, even when the directory is shortened.
 - **Order**: the chapter number, set in the YAML header as `learnr2:` / `ordering: <chapter>`.
 - **Work repo**: the student's repo is named after the directory (§4, *Introduction exercises*).
-- **Length**: at most two topics (*Tutorials in the Age of AI*). The project guide sets the number of exercises.
+- **Length**: two topics and 25 to 35 exercises (§4).
 
 **Read the chapter's source, whole, before designing anything.** Most open books are written in R Markdown or Quarto, with the source on GitHub. Work from that file, not the web page, so that every sentence you copy is exact and every figure is the original.
 
@@ -565,9 +574,10 @@ Every tutorial starts from a source. Most often it is a book chapter. It can als
 
 **Follow the chapter.**
 
-- **Its order.** The chapter's sections become the tutorial's topics, in the same order, merged into at most two. The one license to reorder within a chapter is to let a topic end on its plot.
+- **Its order.** The chapter's sections become the tutorial's topics, in the same order, merged into two. The one license to reorder within a chapter is to let a topic end on its plot.
 - **Its data.** Every dataset a tutorial uses is one the chapter uses, so the tutorial and the chapter tell the same story. Keep the chapter's places, variables, and years, and state the year in the prompt, since defaults move. When the chapter gives data only as a table or as counts, build a small CSV with the chapter's exact numbers and record that in `data/README.txt`.
 - **Its schedule.** Ask only about concepts this chapter or an earlier one introduces (§4, *Don't quiz concepts the student hasn't reached*). Skills students bring from earlier courses, such as the tidyverse, are fair game even when the book teaches them later.
+- **Not its outdated code.** Packages change after a book is written. Follow each package's current version: write its current syntax, follow a function's current behavior, use a bug fix the book could not, and never copy a book sentence that names a removed or renamed argument. The project guide records the package versions it requires, in `DESCRIPTION` and in prose, and the book's version where it differs.
 - **Not its exercises.** A book's end-of-chapter exercises are usually open-ended, with no answer to compare against, so they are not ours to assign.
 
 **Use the book's own words.** Students usually don't read the chapter, so the knowledge drops carry its most important ideas, in its own terms (§5, *Knowledge drops*). How much text we may copy, and whether we may change it, depends on the book's license (*The source's license*, below). Within that limit, the more of the book that reaches students, the better, but a knowledge drop is still at most two sentences, so the job is to pick the chapter's best sentence for each exercise.
@@ -606,7 +616,7 @@ The package itself is MIT. Whatever it copies from the source stays under the so
 - **Skip sentences that need repair**: one with a citation (`[@author2021]`), a cross-reference (`\@ref(...)`), or a reference to a table or figure the tutorial does not show. A sentence that opens with "This" or "It" works only if our previous sentence supplies what it points at.
 - **Figures are whole**: never cropped, redrawn, recolored, or annotated. Resizing and compressing are technical changes, which the license allows.
 - **No chapter summary paragraph**, since fitting it to the tutorial would adapt it.
-- **Check every tutorial** with a script that labels each prose sentence `BOOK` (found exactly in the chapter's source) or `OURS`. A sentence you meant to copy that comes back `OURS` has been altered: fix it or rewrite it as your own. [`tidycensus.tutorials/tools/verbatim.py`](https://github.com/learnr2-tutorials/tidycensus.tutorials/blob/main/tools/verbatim.py) is one: copy it into the project's `tools/` and build-ignore that directory.
+- **Check every tutorial** with a script that labels each prose sentence `BOOK` (found exactly in the chapter's source) or `OURS`. A sentence you meant to copy that comes back `OURS` has been altered: fix it or rewrite it as your own. [`walker.census/tools/verbatim.py`](https://github.com/learnr2-tutorials/walker.census/blob/main/tools/verbatim.py) is one: copy it into the project's `tools/` and build-ignore that directory.
 - **Under NC**, the package, and anything built from it that carries the book's sentences or figures, may never be sold.
 - Keep each excerpt short, attributed, and in service of an exercise. The Creative Commons FAQ says an unaltered excerpt used "to illuminate an idea or provide an example in another larger work" is generally not an adaptation.
 - **Acknowledgment**: *"Many sentences in this tutorial come from the chapter, unaltered, used under the book's [CC BY-NC-ND 4.0 license](https://creativecommons.org/licenses/by-nc-nd/4.0/)."* With figures: *"Many sentences in this tutorial, and its figures, come from the chapter, unaltered, …"*.
@@ -631,13 +641,29 @@ Then write. The knowledge drops teach the concept itself, with its proper terms,
 
 ### Choosing topics
 
-For a book, the topic model is set: by default one tutorial per chapter, its sections merged into at most two topics (*A book chapter*, above). For any other kind of collection, how a tutorial's subject is chosen is **project-specific**, and the project guide defines it. Whatever the model, each topic section starts from data, follows an exploratory path, and ends with a plot whose subtitle states the takeaway — that part is universal (see the start of §4, and *Analysis path*).
+For a book, the topic model is set: by default one tutorial per chapter, its sections merged into two topics (*A book chapter*, above). For any other kind of collection, how a tutorial's subject is chosen is **project-specific**, and the project guide defines it. Whatever the model, each topic section starts from data, follows an exploratory path, and ends with a plot whose subtitle states the takeaway — that part is universal (see the start of §4, and *Analysis path*).
 
 ---
 
 ## 8. The package
 
 A tutorial collection is an R package in its own repo in the [learnr2-tutorials](https://github.com/learnr2-tutorials) organization. The current packages (see [`projects.md`](projects.md)) are the working examples of everything below. Copy their files when starting a new one.
+
+### Naming the package
+
+Naming is artisanal. Take time over each name, and pick a good one. The rules below are rough: they record what we have done so far, and a better name may break one of them.
+
+The repo and the package have one name. Students type it in `library()` and in every `run_tutorial()` call.
+
+- **Identify the source, not just its subject.** The organization will hold hundreds of collections, and many books share a subject, or nearly a title. A subject alone, such as `us.census` or `modern.statistics`, does not say which book.
+- **Usually, who and then what.** A book on its own takes its lead author's surname and one distinctive word from its title: `walker.census`. A series whose books share authors takes the series name in place of a surname, since a surname would not tell its books apart: `openintro.statistics`, `openintro.modern`, `openintro.highschool`, `openintro.randomization`, `openintro.biomedical`.
+- **No `tutorials`.** The organization's name says that already.
+- **No initials**, unless nearly every student would know them, as with `r4ds`. `ims` means nothing to someone who has not read the book.
+- **Short.** A whole book title is too long.
+- **Follow R's rules for package names:** letters, numbers, and dots, starting with a letter. Use lowercase. There are no hyphens or underscores.
+- **Clash with no package on CRAN or Bioconductor**, above all the one the source teaches. A companion to *Analyzing US Census Data* cannot be called `tidycensus`. Check with `"<name>" %in% rownames(available.packages())`. A name that only begins with another package's name, such as `openintro.modern` beside **openintro**, is fine.
+
+Record each name, and any rule it breaks, in [`projects.md`](projects.md).
 
 ### Files and format
 
@@ -681,7 +707,7 @@ A collection makes no promise about any particular student environment. Whoever 
 
 ### Renaming a tutorial
 
-A tutorial's place in the list is its `ordering:`, so reordering never renames anything. Renaming a directory fans out to: the `.qmd` file name and `filename_prefix`; the work repo's name, which is the directory name (the repo-name line, the data-directory prompt, and the example URLs); every `run_tutorial()` call; README.Rmd and README.md; `R/<pkg>-package.R`; and the project guide. Never rename a question chunk's label in a released tutorial: it is the key a student's saved answer is stored under.
+A tutorial's place in the list is its `ordering:`, so reordering never renames anything. Renaming a directory fans out to: the `.qmd` file name and `filename_prefix`; the work repo's name, which is the directory name (the repo-name line, the data-directory prompt, and the example URLs); every download URL, which names the tutorial's `data/` directory; every `run_tutorial()` call; README.Rmd and README.md; `R/<pkg>-package.R`; and the project guide. Never rename a question chunk's label in a released tutorial: it is the key a student's saved answer is stored under.
 
 ### Tests and CI
 
@@ -693,6 +719,6 @@ The core test is `learnr2::check_tutorials("<pkg>")`: the static checks on every
 - the source's license is acknowledged (§7, *The source's license*);
 - the boilerplate sections are present, and no API key appears anywhere.
 
-`test-downloads.R` checks that every URL a student downloads from is reachable and serves the same file as the package's copy.
+A tutorial that has students download files also checks, with no network, that every download URL names a file in that tutorial's own `data/`, so a rename that misses a URL fails the tests.
 
 CI runs `R CMD check` on Linux and Windows, which installs `Suggests` and runs the tests, so every tutorial renders there, and builds the pkgdown site.

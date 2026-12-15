@@ -31,11 +31,11 @@ Make a tutorial from one of three kinds of source:
 
 1. **A book chapter.** "Here is a book chapter. Make a tutorial." This is the most
    common request. Current examples:
-   [`ims.tutorials`](https://github.com/learnr2-tutorials/ims.tutorials), with one
+   [`openintro.modern`](https://github.com/learnr2-tutorials/openintro.modern), with one
    tutorial per chapter of
    [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by
    Mine Çetinkaya-Rundel and Johanna Hardin, and
-   [`tidycensus.tutorials`](https://github.com/learnr2-tutorials/tidycensus.tutorials),
+   [`walker.census`](https://github.com/learnr2-tutorials/walker.census),
    with one tutorial per chapter of
    [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/)
    by Kyle Walker.
@@ -80,8 +80,8 @@ its sources should be enough to rebuild the collection from scratch. A lesson th
 applies to every project gets fixed here, not in the project.
 
 The projects that build on this repo are
-[`ims.tutorials`](https://github.com/learnr2-tutorials/ims.tutorials) and
-[`tidycensus.tutorials`](https://github.com/learnr2-tutorials/tidycensus.tutorials)
+[`openintro.modern`](https://github.com/learnr2-tutorials/openintro.modern) and
+[`walker.census`](https://github.com/learnr2-tutorials/walker.census)
 (see [`projects.md`](projects.md)).
 
 ## Layout

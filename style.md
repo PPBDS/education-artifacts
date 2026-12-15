@@ -54,7 +54,7 @@ These rules cover the prose, facts, formatting, code, data, figures, and numbers
 ## 5. Data
 
 - **Never depend on a fragile third-party URL at render time.** Read data from a package or from a stable copy shipped with the artifact.
-- **Use the full dataset.** Do not down-sample to make a slow step faster. If the data are too large or a model too slow, raise it with the person. The fix may be a model fitted in advance and saved as an `.rds` file, a cached chunk, a different model, or, by agreement, a smaller teaching file.
+- **Use the full dataset.** Do not down-sample to make a slow step faster. If the data are too large or a model too slow, raise it with the author. The fix may be a model fitted in advance and saved as an `.rds` file, a cached chunk, a different model, or, by agreement, a smaller teaching file.
 - **Never hide a limitation.** If the data are incomplete, sampled, capped, or otherwise artificial, say so, and let the reader see how it affects what the data can support.
 - **Record where each data file came from.**
 
@@ -78,7 +78,7 @@ These rules cover the prose, facts, formatting, code, data, figures, and numbers
 - **Density plots drop the y-axis entirely** (`y = NULL`, with `axis.text.y` and `axis.ticks.y` set to `element_blank()`). Density values are not interpretable, and a numeric axis invites readers to read values off it. Histograms keep their y-axis, because counts are meaningful.
 - **Distribution plots state `n`** when missing values or filters exclude rows. Put it in the subtitle or caption, so readers know whether they are seeing all the data.
 
-**Style.** Use `theme_minimal()` or `theme_classic()`, never a custom theme. A map is the exception: it uses `theme_void()`, because a map has no axes worth keeping. Keep ggplot's default colors unless a palette does real work (a red–blue scale for party, say).
+**Style.** Use `theme_minimal()` or `theme_classic()`, never a custom theme. A map is the exception: it uses `theme_void()`, because a map has no axes worth keeping. Keep ggplot's default colors unless a palette does real work (a red–blue scale for US political parties, say).
 
 **Alt text.** Every plot, map, image, and screenshot that a tutorial shows carries alt text describing what it shows: `#| fig-alt:` for a chunk, and a `fig-alt` attribute for a Markdown image, `![](images/file.png){fig-alt="…"}`. Not the bracketed text: Quarto shows that as a visible caption. This covers our graphics only: never ask a student to add alt text to a plot they make (guide §6, *Alt text*).
 
