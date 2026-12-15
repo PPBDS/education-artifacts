@@ -1,6 +1,6 @@
 # Style rules
 
-These rules cover the prose, facts, formatting, code, data, figures, and numbers of every tutorial. Read this file along with the [tutorial guide](guide.md), which does not repeat these rules. A project may override a rule here the same way as one in the guide: on the record, in its own guide, with a reason.
+These rules cover the prose, facts, formatting, code, data, figures, and numbers of every tutorial. Read this file along with the [tutorial guide](guide.md), which does not repeat these rules. A project may override a rule here the same way as one in the guide: on the record, in its `PROJECT-GUIDE.md`, with a reason.
 
 ## Contents
 
@@ -35,9 +35,11 @@ These rules cover the prose, facts, formatting, code, data, figures, and numbers
 - **Code in prose.** Keyboard input, inline code, object names, and file names go in `backticks`.
 - **Function names** always include parentheses: `read_csv()`, not `read_csv`.
 - **Package names** in prose are bold throughout. The first mention in each tutorial is also linked to the package's own documentation site, or its GitHub page when it has no site; CRAN is the fallback (e.g. **[ggplot2](https://ggplot2.tidyverse.org/)**, **[dplyr](https://dplyr.tidyverse.org/)**). Later mentions stay bold, with no repeated link. Package names are never in backticks in prose, and never bold or linked inside code, including strings such as a plot caption.
+- **Dollar signs in prose are escaped**, `\$88,985`, or Quarto reads a pair of them as math.
 - **Titles and headings.** A document's title (a tutorial, an `analysis.qmd`) is in Title Case: `"Sampling"`, not `"sampling"`. Section and subsection headings are in sentence case.
 - **Tool names.**
   - Terminal names are capitalized, including the shell name: `R Terminal` and `bash Terminal`, never "bash terminal".
+  - Always name which terminal: *"In the bash Terminal, run `quarto render analysis.qmd`"*, never a bare "the Terminal". The vocabulary, as `vscode.tutorials` teaches it: the **Panel** is the bottom region, **the Terminal** is the Terminal view in the Panel, and each **terminal** is one session, selected by its **tab**.
   - VS Code's file sidebar is the **Explorer**, not "File Explorer" (that is the Windows file manager).
   - Write **"Commit and push"**, never "Save and push". Saving is assumed, and you cannot push without committing first.
 
@@ -76,9 +78,9 @@ These rules cover the prose, facts, formatting, code, data, figures, and numbers
 - **Density plots drop the y-axis entirely** (`y = NULL`, with `axis.text.y` and `axis.ticks.y` set to `element_blank()`). Density values are not interpretable, and a numeric axis invites readers to read values off it. Histograms keep their y-axis, because counts are meaningful.
 - **Distribution plots state `n`** when missing values or filters exclude rows. Put it in the subtitle or caption, so readers know whether they are seeing all the data.
 
-**Style.** Use `theme_minimal()` or `theme_classic()`, never a custom theme. Keep ggplot's default colors unless a palette does real work (a red–blue scale for party, say).
+**Style.** Use `theme_minimal()` or `theme_classic()`, never a custom theme. A map is the exception: it uses `theme_void()`, because a map has no axes worth keeping. Keep ggplot's default colors unless a palette does real work (a red–blue scale for party, say).
 
-**Alt text.** Every plot, image, and screenshot in a rendered document carries alt text describing what it shows: `#| fig-alt:` for a chunk, the bracketed text in `![…](images/file.png)` for a Markdown image.
+**Alt text.** Every plot, map, image, and screenshot that a tutorial shows carries alt text describing what it shows: `#| fig-alt:` for a chunk, and a `fig-alt` attribute for a Markdown image, `![](images/file.png){fig-alt="…"}`. Not the bracketed text: Quarto shows that as a visible caption. This covers our graphics only: never ask a student to add alt text to a plot they make (guide §6, *Alt text*).
 
 ## 7. Numbers and math
 

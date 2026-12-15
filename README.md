@@ -13,9 +13,10 @@ vignette sets out the philosophy: "Students no longer code. They check." Read it
 first. The guide turns it into working rules and records the few places where it
 departs from the vignette.
 
-The guidance is plain Markdown and is not tied to any one AI tool. A project points
-its agent here from whatever instruction file that agent reads (`AGENTS.md`,
-`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, …).
+The guidance is plain Markdown and is not tied to any one AI tool. Each project
+keeps its own rules in a `PROJECT-GUIDE.md` (see below), and whatever instruction
+file its agent reads (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
+`.github/copilot-instructions.md`, …) only points to that file.
 
 ## What a tutorial is
 
@@ -49,26 +50,39 @@ Make a tutorial from one of three kinds of source:
 1. Read the [guide](guide.md). §7 covers each kind of source.
 2. Read the [style rules](style.md): prose, facts and links, formatting, code,
    data, figures, and numbers.
-3. Read your project's own guide, which the project's instruction file points to.
+3. Read the project's `PROJECT-GUIDE.md`, at the root of its repo.
 
 ## Example tutorials
 
-The `examples/` folder holds example tutorials, one folder per tutorial. Use them
-as models: when the guide and an example disagree, the guide wins, and the example
-needs fixing. None are here yet.
+[`projects.md`](projects.md) lists every tutorial package in the organization, the
+book or other source each one is built from, and each tutorial with a link to the
+chapter it covers. Use those tutorials as models: when the guide and a tutorial
+disagree, the guide wins and the tutorial needs fixing, unless the project's
+`PROJECT-GUIDE.md` records the difference as a departure.
 
 ## How projects use this repo
 
-The guide and style rules are the **default contract**. A project's own guide reads
-them in first, then adds only what is specific to that project. It may depart from a
-rule here only by an **explicit, on-the-record override**: stated in its own guide,
-named as a departure, and justified. Silent divergence is a bug. A lesson that
+The guide and style rules are the **default contract**. Every tutorial collection
+also has a **`PROJECT-GUIDE.md`** at the root of its repo, always, even when it
+departs from nothing. That file:
+
+- links to this repo, which is the default wherever the project guide is silent;
+- says what the guide leaves to each project, such as the sources, their licenses,
+  and how topics are chosen;
+- records every way the collection departs from the guide or the style rules, each
+  labeled as a departure, with the rule it departs from and the reason. A gap not
+  yet fixed is recorded the same way. Silent divergence is a bug.
+
+It is build-ignored (`^PROJECT-GUIDE\.md$` in `.Rbuildignore`), because it is for
+authors and does not belong in an installed package. The guide (§1, *The project
+guide*) gives the details. Together, this repo, a project's `PROJECT-GUIDE.md`, and
+its sources should be enough to rebuild the collection from scratch. A lesson that
 applies to every project gets fixed here, not in the project.
 
 The projects that build on this repo are
 [`ims.tutorials`](https://github.com/learnr2-tutorials/ims.tutorials) and
-[`tidycensus.tutorials`](https://github.com/learnr2-tutorials/tidycensus.tutorials).
-Each records its overrides in its own instruction file.
+[`tidycensus.tutorials`](https://github.com/learnr2-tutorials/tidycensus.tutorials)
+(see [`projects.md`](projects.md)).
 
 ## Layout
 
@@ -76,7 +90,7 @@ Each records its overrides in its own instruction file.
 README.md    this file
 guide.md     the tutorial guide
 style.md     the style rules
-examples/    example tutorials, one folder each (not yet added)
+projects.md  every tutorial package in the organization, and its sources
 ```
 
 ## License
