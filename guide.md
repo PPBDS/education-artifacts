@@ -11,7 +11,7 @@ This is the authoring guide for **learnr2 tutorials**: the data science tutorial
 5. **Writing rules** — prompts to AI, knowledge drops, submission evidence, tutorial-specific prose and formatting.
 6. **Mechanics and checking** — chunk conventions, setup chunk, answer-chunk length, data handling, data from an API, images, alt text, verbatim display, conventions for prompts and answers, checking.
 7. **From source to tutorial** — a book chapter (by default one tutorial per chapter, the book's words and figures), the source's license, an article, a statistical concept, choosing topics.
-8. **The package** — files and format, Suggests, adding and renaming a tutorial, tests and CI.
+8. **The package** — files and format, the homepage and its suggested paths, Suggests, adding and renaming a tutorial, tests and CI.
 
 ---
 
@@ -62,20 +62,20 @@ A departure that every project ends up making belongs here instead. Change this 
 
 ### Sources: the three articles
 
-This guide distills three articles. The first two come from the older **tutorial.helpers** package website; the third now lives among **learnr2**'s vignettes, beside *Translating learnr Tutorials*, which governs learnr2's mechanics (labels, `question()`, boilerplate, `check_tutorial()`). They were written at different times and **disagree in places**; where they do, this guide's rule wins, and the table below records which way it went.
+This guide distills three articles. The first two come from the older **tutorial.helpers** package website. The third, *Tutorials in the Age of AI*, is the philosophy this guide turns into rules, and lives in this repo as [`philosophy.md`](philosophy.md). It was a **learnr2** vignette until December 2026. The mechanics of the file format (labels, `question()`, boilerplate, `check_tutorial()`) are in **learnr2**'s vignette [*Translating learnr Tutorials*](https://ppbds.github.io/learnr2/articles/translating.html). The two older articles were written before AI and **disagree with this guide in places**; where they do, this guide's rule wins, and the table below records which way it went.
 
 - **[Instructions for Writing R Tutorials](https://ppbds.github.io/tutorial.helpers/articles/instructions.html)** (the classic, pre-AI guide). Tutorials are "not challenging. They are confidence-building": build "the shallowest possible learning curve," so that 95% of students can answer 95% of the questions. "Every word matters. Never waste a student's time." Tutorials are a "pit of success": "If you complete the tutorials, you will learn the material." Write every exercise as if giving a private lesson. Knowledge drops are "rarely more than two sentences," because students "won't read more than two sentences without a break"; the sentence or two *before* a question is read most closely, so it is a prime place to teach. No rhetorical questions and no road signs. Each topic opens with a sentence or two on its purpose and closes, after its last exercise, with a short drop that takes a broader view. Link to high-quality sources (Posit, *R for Data Science*), never to ad-supported sites.
 - **[Tutorials for Books](https://web.archive.org/web/20251008195807/https://ppbds.github.io/tutorial.helpers/articles/books.html)** (archived; the book-companion layer). The Introduction's first sentence links the exact chapter and the book, with its authors, then says what students will learn. The Summary repeats that paragraph in the past tense ("covers" becomes "covered") and adds one or two pointers to the best further reading, ideally items the book itself cites and that appeared in an earlier knowledge drop. Give each library and each dataset its own exercise. Regularly have students look up a help page and paste part of it. If the book's license allows, quote its text; otherwise restate its key points. Either way, knowledge drops cover the chapter's most important ideas.
-- **[Tutorials in the Age of AI](https://ppbds.github.io/learnr2/articles/ai.html)** (the current philosophy, and the one this guide follows). "Our purpose is no longer to teach students how to code. Our purpose is to teach students how to use AI to create." "Students no longer code. They check." A tutorial is an Introduction (repo and QMD setup), one or two topics, and a Summary that publishes the result; a one-hour AI tutorial has "at most, two Topics." Topics end with a plot, built and then improved over several exercises, with a subtitle that states the takeaway. Knowledge drops map the package infrastructure and teach concepts, not functions.
+- **[Tutorials in the Age of AI](philosophy.md)** (the current philosophy, which this guide follows). "Our purpose is no longer to teach students how to code. Our purpose is to teach students how to use AI to create." "Students no longer code. They check." Checking takes understanding, so tutorials teach the concepts a student needs to steer and audit the AI, not function names. A tutorial is a pit of success with the shallowest possible learning curve, and each answer locks on submission so that the student compares her work with ours.
 
-| Question | instructions | books | ai | This guide |
-|---|---|---|---|---|
-| Who writes the code? | Students, in exercise chunks, built line by line with hints | Students type at least 90% of the book's code | The AI; students check its output | **The AI** (§2) |
-| Concept questions | Written questions with a model answer | — | Written questions, so students can check the AI's work | **None as quizzes**: no multiple-choice or quiz questions; concepts go in knowledge drops (§3) |
-| Libraries | One exercise per library | One exercise per library and per dataset | One chunk, optionally split | One chunk (§4); a project may split them on the record |
-| Topics per tutorial | Many short ones (about 10 minutes each) | — | At most two | Two (§4) |
-| Our answer | Hidden answer chunk | — | Output shown; code optional | Code and output, `echo = TRUE` (§3) |
-| Knowledge-drop placement | Best before the question | — | Best before the question | After our answer, before the question only when context is needed (§5) |
+| Question | instructions | books | This guide |
+|---|---|---|---|
+| Who writes the code? | Students, in exercise chunks, built line by line with hints | Students type at least 90% of the book's code | **The AI** (§2) |
+| Concept questions | Written questions with a model answer | — | **None as quizzes**: no multiple-choice or quiz questions; concepts go in knowledge drops (§3) |
+| Libraries | One exercise per library | One exercise per library and per dataset | One chunk (§4); a project may split them on the record |
+| Topics per tutorial | Many short ones (about 10 minutes each) | — | Two (§4) |
+| Our answer | Hidden answer chunk | — | Code and output, `echo = TRUE` (§3) |
+| Knowledge-drop placement | Best before the question | — | After our answer, before the question only when context is needed (§5) |
 
 ---
 
@@ -460,7 +460,7 @@ Some tutorials have students request data live, from an API that needs a key, su
 - **Our answer to a request exercise is not a live chunk.** It is the chunk's code in a ```` ```{.output} ```` block, followed, when the exercise prints the result, by a live `#| echo: false` chunk that prints the saved object.
 - **Sort a request whose rows come back in no fixed order**, in the prompt and in the recorded request, so the student's first rows match ours and the check script does not report a difference.
 - **Spatial data is saved the same way**, with `compress = "xz"`. Mind the size, since the files ship in the package: prefer the source's smaller requests, and generalized boundaries.
-- **The key.** Every Introduction ends with an exercise that installs the key, after the library exercises, because a key lives in `.Renviron` on one machine. It gives the signup link and the full command every time (style rules §1: never delegate a step to memory), and its evidence is a check that prints `[1] TRUE`, such as `nzchar(Sys.getenv("CENSUS_API_KEY"))`. Never put a key in a tutorial, an answer chunk, or the repo, and test that none is there. A tutorial that makes no request has no key exercise.
+- **The key.** The first tutorial that makes a request installs the key, in an Introduction exercise after the library exercises: the signup link, the full command, and a check that prints `[1] TRUE`, such as `nzchar(Sys.getenv("CENSUS_API_KEY"))`. Later tutorials assume the key (§7, *A tutorial builds on the ones before it*). Each one that makes a request ends its Introduction with a short exercise that names the tutorial that installs the key and runs the same check, so a student without one finds out before the first request fails. Never put a key in a tutorial, an answer chunk, or the repo, and test that none is there. A tutorial that makes no request has no key exercise.
 - **A student's numbers can differ from ours** when the provider revises a dataset. That is expected and needs no comment.
 
 ### Images
@@ -580,6 +580,8 @@ Every tutorial starts from a source. Most often it is a book chapter. It can als
 - **Not its outdated code.** Packages change after a book is written. Follow each package's current version: write its current syntax, follow a function's current behavior, use a bug fix the book could not, and never copy a book sentence that names a removed or renamed argument. The project guide records the package versions it requires, in `DESCRIPTION` and in prose, and the book's version where it differs.
 - **Not its exercises.** A book's end-of-chapter exercises are usually open-ended, with no answer to compare against, so they are not ours to assign.
 
+**A tutorial builds on the ones before it.** A book's chapters assume the reader has read the earlier ones, and its tutorials assume the student has done the earlier tutorials. A tutorial need not be self-contained: the chapter 6 tutorial need not work, or make sense, for a student who skipped chapters 1 to 5. One-time setup, such as an API key, is taught once, in the first tutorial that needs it. A later tutorial that relies on it says so and names the tutorial that teaches it, rather than repeating the steps. The same goes for a skill or idea an earlier tutorial taught: use it, and point back when a reminder helps. The collection's homepage names every tutorial that later ones depend on (§8, *The homepage: suggested paths*).
+
 **Use the book's own words.** Students usually don't read the chapter, so the knowledge drops carry its most important ideas, in its own terms (§5, *Knowledge drops*). How much text we may copy, and whether we may change it, depends on the book's license (*The source's license*, below). Within that limit, the more of the book that reaches students, the better, but a knowledge drop is still at most two sentences, so the job is to pick the chapter's best sentence for each exercise.
 
 - The usual drop is one book sentence plus one of ours, which ties the book's sentence to the output the student just produced, with a number from that output.
@@ -669,10 +671,10 @@ Record each name, and any rule it breaks, in [`projects.md`](projects.md).
 ### Files and format
 
 ```
-DESCRIPTION            Imports: learnr2 (Remotes: PPBDS/learnr2); Suggests: every package a tutorial uses
+DESCRIPTION            Imports: learnr2 (from CRAN, no Remotes); Suggests: every package a tutorial uses
 PROJECT-GUIDE.md       the project guide (§1); build-ignored
 CLAUDE.md              the single line @PROJECT-GUIDE.md; build-ignored
-README.Rmd, README.md  the tutorial list and install line; README.Rmd is build-ignored
+README.Rmd, README.md  the homepage: install line, suggested paths, tutorial list; README.Rmd is build-ignored
 NEWS.md                one entry per release; entries are historical, never rewritten
 R/<pkg>-package.R      package documentation, including the tutorial list
 LICENSE, LICENSE.md    MIT, plus the license of anything copied from the source (§7)
@@ -689,6 +691,14 @@ _pkgdown.yml           the package website, at https://learnr2-tutorials.github.
 - **Never** `library(learnr)`, `library(tutorial.helpers)`, child documents, a `tutorial: id:` field, `{webr}` cells, or exercise code chunks.
 - The `_extensions/` directory and other render byproducts (`*.html`, `*_files/`, `.quarto/`) are git-ignored and build-ignored, never committed.
 - A tutorial's `.qmd` file name and its `filename_prefix` always equal its directory name.
+
+### The homepage: suggested paths
+
+The README is the collection's homepage, both on GitHub and as the front page of its website. Besides the install line and the tutorial list, it has a section for instructors, **Suggested paths**. Many books' prefaces suggest courses, paths through the chapters for a semester. *Regression and Other Stories*, for one, suggests chapters 1 to 5 for review and then 6 to 12 for a course in basic linear regression. A collection does the same for its tutorials.
+
+- **When the preface suggests paths**, restate them as tutorials and link the preface. Restate them in our own words unless the book's license allows copying (§7, *The source's license*).
+- **When it suggests none**, propose one or two short paths from how the chapters depend on each other, or say that the tutorials follow the book in order.
+- **Name every tutorial that later ones depend on**, and why, whatever path a course takes (§7, *A tutorial builds on the ones before it*): *"Later tutorials require a Census API key, so every student should complete the tutorial for Chapter 1, which installs it."*
 
 ### Suggests
 
@@ -723,3 +733,8 @@ The core test is `learnr2::check_tutorials("<pkg>")`: the static checks on every
 A tutorial that has students download files also checks, with no network, that every download URL names a file in that tutorial's own `data/`, so a rename that misses a URL fails the tests.
 
 CI runs `R CMD check` on Linux and Windows, which installs `Suggests` and runs the tests, so every tutorial renders there, and builds the pkgdown site.
+
+When a check fails and its message is not enough, look in `<pkg>.Rcheck/tests/testthat.Rout.fail`, beside the package directory. `R CMD check` keeps the `<pkg>.Rcheck` folder only when it fails. Two failures are easy to miss locally:
+
+- **A package missing from `Suggests`.** It works on your machine, where the package is installed, and fails in CI, which installs only what DESCRIPTION lists.
+- **A file renamed only in case**, such as `Quarto.png` to `quarto.png`. Git on macOS and Windows may keep the old name, so CI, on Linux, cannot find the file. Rename it to a different name instead, in its own commit.

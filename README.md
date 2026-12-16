@@ -6,12 +6,9 @@ article, or simply a statistical concept. The repo also holds example tutorials
 made this way. It belongs to the [learnr2-tutorials](https://github.com/learnr2-tutorials)
 organization and is shared publicly so others can read, borrow, and adapt it.
 
-**This guidance builds on
-[*Tutorials in the Age of AI*](https://ppbds.github.io/learnr2/articles/ai.html),
-a vignette in the [learnr2](https://ppbds.github.io/learnr2/) package.** That
-vignette sets out the philosophy: "Students no longer code. They check." Read it
-first. The guide turns it into working rules and records the few places where it
-departs from the vignette.
+**This guidance builds on [*Tutorials in the Age of AI*](philosophy.md),** an
+essay that sets out the philosophy: "Students no longer code. They check." Read it
+first. The guide turns it into working rules.
 
 The guidance is plain Markdown and is not tied to any one AI tool. Each project
 keeps its own rules in a `PROJECT-GUIDE.md` (see below), and whatever instruction
@@ -47,10 +44,11 @@ Make a tutorial from one of three kinds of source:
 
 ## Start here
 
-1. Read the [guide](guide.md). §7 covers each kind of source.
-2. Read the [style rules](style.md): prose, facts and links, formatting, code,
+1. Read [*Tutorials in the Age of AI*](philosophy.md), the philosophy behind it all.
+2. Read the [guide](guide.md). §7 covers each kind of source.
+3. Read the [style rules](style.md): prose, facts and links, formatting, code,
    data, figures, and numbers.
-3. Read the project's `PROJECT-GUIDE.md`, at the root of its repo.
+4. Read the project's `PROJECT-GUIDE.md`, at the root of its repo.
 
 ## Example tutorials
 
@@ -87,10 +85,11 @@ The projects that build on this repo are
 ## Layout
 
 ```
-README.md    this file
-guide.md     the tutorial guide
-style.md     the style rules
-projects.md  every tutorial package in the organization, and its sources
+README.md      this file
+philosophy.md  Tutorials in the Age of AI: why tutorials look the way they do
+guide.md       the tutorial guide
+style.md       the style rules
+projects.md    every tutorial package in the organization, and its sources
 ```
 
 ## License
