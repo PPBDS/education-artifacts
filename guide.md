@@ -602,12 +602,13 @@ Read the source's license before writing anything, and record it in the project 
 
 The package itself is MIT. Whatever it copies from the source stays under the source's license. Three files record that: `inst/COPYRIGHTS` (which names the copied material, such as `images/fig-*.png` and the copied sentences), the DESCRIPTION `Copyright:` field, and `LICENSE.md`.
 
-**CC BY or CC BY-SA: copy and adapt.** We may copy the book's sentences and figures and change them to fit, with attribution.
+**CC BY, CC BY-SA, CC BY-NC, or CC BY-NC-SA: copy and adapt.** We may copy the book's sentences and figures and change them to fit, with attribution.
 
 - Adjust only what the new context needs: case, punctuation, a pronoun, a singular for a plural. "This chapter introduced…" becomes "This tutorial introduced…".
 - **The chapter's own summary.** When a chapter ends with a summary paragraph, the tutorial's Summary copies it, as plain prose between the past-tense paragraph and the further readings. Cut any claim about material the tutorial did not cover, and reword references to figures and other chapters, or cut them.
-- Under BY-SA, the copied sentences and figures stay under BY-SA.
-- **Acknowledgment**: *"Many sentences in this tutorial, and its figures, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/)."* Say "its figure" when there is one, and drop the figures clause when there are none.
+- **Under SA** (BY-SA or BY-NC-SA), the copied sentences and figures stay under the book's license.
+- **Under NC** (BY-NC or BY-NC-SA), the package, and anything built from it that carries the book's sentences or figures, may never be sold.
+- **Acknowledgment**: *"Many sentences in this tutorial, and its figures, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/)."* Name the book's own license and version, linked to its deed, such as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Say "its figure" when there is one, and drop the figures clause when there are none.
 
 **CC BY-ND or CC BY-NC-ND: unaltered or not at all.** We may share the book's text and figures, whole or in part, but not adapted. These rules follow from the license. Breaking one breaks the license.
 
